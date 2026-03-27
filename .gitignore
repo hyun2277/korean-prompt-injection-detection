@@ -13,6 +13,15 @@ fix_*.py
 check_*.py
 read_*.py
 
+# 논문/HWP 편집 스크립트 (프로젝트 무관)
+inspect_xml*.py
+format_hwpx.py
+format_xml.py
+patch_hwpx.py
+md_to_hwp.py
+make_docx.py
+test_demo.py
+
 # 임시 파일
 *.pyc
 __pycache__/

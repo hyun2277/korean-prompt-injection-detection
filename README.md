@@ -24,6 +24,8 @@ LLM(대형 언어 모델) 기반 서비스를 대상으로 한 **한국어 Direc
 | Cascade + mDeBERTa | 0.571 | **0.000** |
 | ProtectAI deberta-v3 (비교군) | 0.886 | 0.111 |
 
+> **Cascade F1에 대하여**: Stage 1 규칙 탐지기는 Recall 중심 설계(민감하게 잡아냄)로 인해 FPR=0.000의 Zero False Positive를 달성하지만, Stage 1을 통과한 샘플만 Stage 2로 전달되므로 mDeBERTa 단독 대비 F1이 낮게 측정됩니다. 본 시스템의 설계 목표는 **오탐(False Positive) 최소화**이며, Cascade는 이 목표에서 최적 성능을 보입니다.
+
 ---
 
 ## 시스템 구조
@@ -47,9 +49,11 @@ LLM(대형 언어 모델) 기반 서비스를 대상으로 한 **한국어 Direc
 | deepset/prompt-injections | 662 | 영어 원본 |
 | jackhhao/jailbreak-classification | 1,306 | 영어 원본 |
 | xTRam1/safe-guard-prompt-injection | 10,296 | 영어 원본 |
-| 번역 데이터 | 6,971 | Google Translate |
-| 합성 데이터 | 923 | Claude API |
+| 번역 데이터 | 6,971 | Google Translate (중복/품질 필터링 후) |
+| 합성 데이터 | 923 | Claude API (한국어 고유 패턴) |
 | **합계** | **7,894** | Train/Val/Test = 8:1:1 |
+
+> **데이터 처리 과정**: 영어 원본 12,264개 중 번역 후 중복 제거·품질 필터링을 거쳐 6,971개 선별. 한국어 고유 공격 패턴(존댓말 우회, 한자 변형 등) 923개를 LLM으로 합성하여 최종 7,894개 구성.
 
 ---
 
