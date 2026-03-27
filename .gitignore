@@ -1,0 +1,23 @@
+# 모델 체크포인트 (용량 큼 - HuggingFace Hub에 별도 업로드)
+step3_stage2/mdeberta_checkpoints/
+step3_stage2/ko_deberta_checkpoints/
+step3_stage2/mdeberta_no_synthetic/
+
+# 로그 및 DB
+detection_log.db
+*.log
+
+# 논문 업데이트 스크립트 (배포 불필요)
+update_thesis*.py
+fix_*.py
+check_*.py
+read_*.py
+
+# 임시 파일
+*.pyc
+__pycache__/
+.env
+*.tmp
+
+# 보고서
+report/

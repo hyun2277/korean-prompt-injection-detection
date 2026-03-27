@@ -1,0 +1,15 @@
+=== charPrList ===
+Not found
+
+
+=== paraPrList ===
+Not found
+
+
+=== styleList ===
+Not found
+
+
+=== 섹션에서 사용된 ID ===
+charPrIDRef: [0, 7, 8, 9, 10, 11, 12, 13, 14]
+paraPrIDRef: [0, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
